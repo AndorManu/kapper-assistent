@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WhatsApp-assistent voor barbershops · Manu Digital</title>
-<meta name="description" content="Een assistent op je eigen WhatsApp-nummer die prijzen, openingstijden en je boekingslink deelt terwijl jij knipt. Wat hij niet zeker weet, laat hij aan jou. €29 per maand.">
+<title>WhatsApp op orde voor barbershops · Manu Digital</title>
+<meta name="description" content="Begroeting, bericht na sluitingstijd en snelle antwoorden in de gratis WhatsApp Business-app, ingesteld op je eigen telefoon. €49 eenmalig, geen abonnement.">
 <meta name="theme-color" content="#34373A">
 <link rel="preload" href="fonts/sofia-sans-condensed-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="demo.css">
@@ -16,24 +16,77 @@
 <header class="top">
   <a class="brand" href="./">Manu Digital</a>
   <nav aria-label="Pagina">
-    <a href="#demo">Demo</a>
-    <a href="#prijs">Prijs</a>
-    <a href="#contact">Contact</a>
+    <a href="#krijg-je">Wat je krijgt</a>
+    <a href="#aanvragen">Aanvragen</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <p class="eyebrow">Voor barbershops in Amsterdam</p>
-    <h1>Jij knipt.<br>Je WhatsApp antwoordt.</h1>
-    <p class="lead">Een assistent op je eigen WhatsApp-nummer. Hij beantwoordt de vragen die je tien keer per dag krijgt: wat kost het, ben je open, kan ik langskomen. Alles wat hij niet zeker weet, laat hij aan jou.</p>
-    <p class="cta"><a class="btn" href="#demo">Stel hem zelf een vraag</a> <span class="price-tag">Vanaf €49</span></p>
+  <section class="hero hero-2">
+    <div>
+      <p class="eyebrow">WhatsApp op orde, voor barbershops in Amsterdam</p>
+      <h1>Jij knipt.<br>Je WhatsApp antwoordt.</h1>
+      <p class="lead">Ik stel de gratis WhatsApp Business-app in op je eigen telefoon. Een nieuwe klant krijgt meteen je prijzen, je tijden en je boekingslink. Ook als je dicht bent.</p>
+      <p class="cta"><a class="btn" href="#aanvragen">Vraag het aan</a> <span class="price-tag">€49 eenmalig</span></p>
+      <p class="small">Geen abonnement. Je betaalt pas als je het zelf hebt getest.</p>
+    </div>
+    <figure class="film">
+      <video controls muted playsinline preload="metadata" width="1080" height="1920" poster="poster.jpg" aria-label="Filmpje van 23 seconden zonder geluid: een klant appt, de begroeting, het afwezigheidsbericht en een snel antwoord doen het werk">
+        <source src="whatsapp-op-orde.mp4" type="video/mp4">
+      </video>
+      <figcaption>23 seconden, zonder geluid. Nagebootste chats met verzonnen prijzen.</figcaption>
+    </figure>
   </section>
 
-  <section id="demo" class="demo-wrap" aria-labelledby="demo-h">
+  <section id="krijg-je" aria-labelledby="krijg-h">
+    <h2 id="krijg-h">Wat je krijgt</h2>
+    <dl class="board-list">
+      <div><dt>Begroeting</dt><dd>Gaat vanzelf naar iedereen die je voor het eerst appt, of na 14 dagen stilte weer appt. Met je prijzen, tijden en boekingslink.</dd></div>
+      <div><dt>Bericht na sluitingstijd</dt><dd>Appt iemand 's avonds, dan staat er meteen wanneer je open bent en hoe boeken werkt.</dd></div>
+      <div><dt>Snelle antwoorden</dt><dd>Appt een vaste klant, dan typ jij /prijzen, /tijden of /adres. De rest staat er al. Die verstuur je zelf.</dd></div>
+      <div><dt>Bedrijfsprofiel</dt><dd>Je openingstijden, adres en boekingslink, zichtbaar als iemand in de chat op je naam tikt.</dd></div>
+      <div><dt>Papier voor jezelf</dt><dd>Alle teksten op één pagina, zodat je later zelf een prijs kunt aanpassen.</dd></div>
+    </dl>
+  </section>
+
+  <section class="steps" aria-labelledby="hoe-h">
+    <h2 id="hoe-h">In een half uur, in je eigen zaak</h2>
+    <ol>
+      <li><b>Jij checkt de teksten.</b> Ik maak ze klaar met je prijzen en tijden. Klopt er iets niet, dan passen we het aan.</li>
+      <li><b>Jij houdt je telefoon.</b> Ik wijs aan, jij tikt. Ik vraag nooit om je wachtwoord of je code.</li>
+      <li><b>We testen.</b> Iemand die je nog nooit appte, stuurt een bericht. Je ziet het antwoord binnenkomen.</li>
+      <li><b>Dan pas betaal je.</b> €49, btw zit erin.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="eerlijk-h">
+    <h2 id="eerlijk-h">Goed om te weten</h2>
+    <ul class="plain">
+      <li>De app zelf is gratis. Je kunt dit ook zelf instellen. Je betaalt mij voor de teksten, het instellen en het testen.</li>
+      <li>De app boekt geen afspraken. Hij stuurt je klant naar de agenda die je al hebt.</li>
+      <li>Gebruik je gewone WhatsApp? Je kunt met je nummer en je chats overstappen. Eén nummer werkt in één van de twee apps, niet in allebei. We maken eerst een back-up.</li>
+      <li>Je telefoon moet internet hebben, anders gaan de automatische berichten niet weg.</li>
+    </ul>
+  </section>
+
+  <section id="aanvragen" class="contact" aria-labelledby="aanvraag-h">
+    <h2 id="aanvraag-h">Vraag het aan</h2>
+    <p>Ik ben Andor van Manu Digital, uit Amsterdam. Vul dit in en je mailapp opent met een kant-en-klare mail. Er gaat niks weg tot jij op verzenden tikt.</p>
+    <form class="req" id="req">
+      <div><label for="zaak">Naam van je zaak</label><input id="zaak" name="zaak" autocomplete="organization" required></div>
+      <div><label for="moment">Wanneer is het rustig?</label><input id="moment" name="moment" autocomplete="off" placeholder="Bijvoorbeeld dinsdagochtend"></div>
+      <button class="btn" type="submit">Open de mail</button>
+      <p id="req-msg" role="status"></p>
+    </form>
+    <p>Of mail zelf naar <a href="mailto:manudigital.company@gmail.com?subject=WhatsApp%20op%20orde">manudigital.company@gmail.com</a>.</p>
+    <p class="small">Je naam en adres gebruik ik alleen om je te antwoorden.</p>
+  </section>
+
+  <section id="later" class="demo-wrap" aria-labelledby="demo-h">
     <div class="demo-intro">
-      <h2 id="demo-h">Probeer het</h2>
-      <p>Typ een vraag zoals een klant dat doet, of tik op een voorbeeld. Dit is een <strong>verzonnen voorbeeldzaak</strong>: de prijzen en tijden op het bord zijn niet echt. Voor jouw zaak komt jouw eigen bord erin.</p>
+      <p class="eyebrow">Later, nog niet te koop</p>
+      <h2 id="demo-h">Een assistent die ook vervolgvragen beantwoordt</h2>
+      <p>Dit bouw ik voor 2027. Meta moet Manu Digital eerst goedkeuren. Het zit <strong>niet</strong> bij de €49. Je kunt het hier wel proberen, met een verzonnen voorbeeldzaak.</p>
     </div>
     <div class="demo" data-demo>
       <div class="chat">
@@ -60,85 +113,6 @@
       </div>
     </div>
   </section>
-
-  <section class="split" aria-labelledby="doet-h">
-    <h2 id="doet-h">Wat hij doet, en wat niet</h2>
-    <div class="cols">
-      <div>
-        <h3>Wel</h3>
-        <ul class="ticks">
-          <li>Prijzen en duur van je behandelingen, precies zoals op je bord.</li>
-          <li>Openingstijden, en of je nu open bent.</li>
-          <li>Je boekingslink sturen (Salonized, Treatwell, Booksy of je eigen agenda).</li>
-          <li>Adres en route.</li>
-          <li>Zeggen dat hij een automatische assistent is. Dat hoort zo.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Niet</h3>
-        <ul class="crosses">
-          <li>Gokken. Weet hij iets niet zeker, dan laat hij het aan jou en zwijgt hij in dat gesprek.</li>
-          <li>In je agenda kijken of afspraken maken. Dat doet je boekingssysteem al.</li>
-          <li>Reclame sturen of zelf mensen aanschrijven. Hij antwoordt alleen als iemand jou appt.</li>
-          <li>Zomaar meepraten als jij al antwoordt. Typ jij zelf in een gesprek, dan houdt hij daar zijn mond.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="steps" aria-labelledby="hoe-h">
-    <h2 id="hoe-h">Zo komt de assistent op jouw nummer</h2>
-    <ol>
-      <li><b>Jouw bord.</b> Je geeft je prijzen, tijden en boekingslink. Of ik haal ze van je site en je checkt ze.</li>
-      <li><b>Jouw account.</b> We koppelen je WhatsApp Business-nummer aan een Meta-bedrijfsaccount op jouw naam. Dat doen we samen, ongeveer een half uur. Je nummer blijft van jou en je blijft gewoon zelf appen in de app.</li>
-      <li><b>Testen.</b> Je appt hem zelf, met je eigen vragen, tot je tevreden bent.</li>
-      <li><b>Aan.</b> Een prijs of tijd anders? Een appje naar mij en het bord is dezelfde dag aangepast.</li>
-    </ol>
-  </section>
-
-  <section id="prijs" class="prijs" aria-labelledby="prijs-h">
-    <h2 id="prijs-h">Prijs</h2>
-    <div class="tickets">
-      <div class="ticket">
-        <p class="kicker">Kan deze week</p>
-        <h3>WhatsApp op orde</h3>
-        <p class="amount"><span>€49</span> eenmalig</p>
-        <ul>
-          <li>In de gratis WhatsApp Business-app op je eigen telefoon</li>
-          <li>Je prijzen en tijden in je profiel en catalogus</li>
-          <li>Een begroeting met je boekingslink, voor iedereen die je appt</li>
-          <li>Een bericht buiten je openingstijden</li>
-          <li>Snelle antwoorden: typ /prijzen, /boeken of /adres en het staat er</li>
-        </ul>
-        <p class="fine">Ik kom langs, jij tikt, ik geef de teksten. Ongeveer een half uur. Geen account bij mij, geen abonnement.</p>
-      </div>
-      <div class="ticket">
-        <p class="kicker">Vanaf 2027</p>
-        <h3>De assistent</h3>
-        <p class="amount"><span>€29</span> per maand</p>
-        <ul>
-          <li>De assistent uit de demo, op je eigen nummer, naast je app</li>
-          <li>Opzetten gratis, eerste 14 dagen betaal je niks</li>
-          <li>Maandelijks opzegbaar</li>
-          <li>Prijzen en tijden aanpassen zo vaak je wilt</li>
-          <li>Verwerkersovereenkomst (AVG) zit erbij</li>
-        </ul>
-        <p class="fine">Start zodra de koppeling van Manu Digital met WhatsApp (Meta) is goedgekeurd. De eerste 1.000 antwoorden per maand zijn bij WhatsApp gratis, ruim 30 per dag. Daarboven rekent Meta zelf ongeveer 4 cent per bericht, via je eigen account.</p>
-      </div>
-    </div>
-    <p class="note">Prijzen exclusief btw.</p>
-  </section>
-
-  <section class="privacy" aria-labelledby="avg-h">
-    <h2 id="avg-h">Privacy</h2>
-    <p>De assistent bewaart geen gesprekken. Hij onthoudt per klant alleen of hij zich al heeft voorgesteld en of jij het gesprek hebt overgenomen, onder een versleutelde code in plaats van het telefoonnummer. Berichten lopen via WhatsApp (Meta), zoals nu ook. Jij blijft verantwoordelijk voor je klantgegevens, ik verwerk ze alleen voor jou, en dat leggen we vast in een verwerkersovereenkomst.</p>
-  </section>
-
-  <section id="contact" class="contact" aria-labelledby="contact-h">
-    <h2 id="contact-h">Even kijken hoe het met jouw prijzen werkt?</h2>
-    <p>Ik ben Andor van Manu Digital, uit Amsterdam. Ik kom graag even langs tussen twee klanten door, of mail me.</p>
-    <p><a class="btn" href="mailto:manudigital.company@gmail.com?subject=WhatsApp-assistent">Mail Andor</a></p>
-  </section>
 </main>
 
 <footer class="foot">
@@ -146,6 +120,12 @@
   <p>WhatsApp is een merk van Meta. Manu Digital is daar niet aan verbonden.</p>
 </footer>
 
+<script>
+document.getElementById("req").addEventListener("submit",function(e){e.preventDefault();var z=this.zaak.value.trim(),m=this.moment.value.trim();
+var body="Hoi Andor,\n\nIk wil graag WhatsApp op orde (€49 eenmalig) voor "+z+".\n"+(m?"Rustig moment: "+m+"\n":"")+"\nGroet,\n";
+location.href="mailto:manudigital.company@gmail.com?subject="+encodeURIComponent("WhatsApp op orde: "+z)+"&body="+encodeURIComponent(body);
+document.getElementById("req-msg").textContent="Je mailapp opent nu. Gebeurt er niks? Mail dan naar het adres hieronder.";});
+</script>
 <script type="module">
   import { mountDemo } from "./demo.js";
   const shop = await (await fetch("voorbeeld.json")).json();

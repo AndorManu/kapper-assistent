@@ -45,3 +45,20 @@ h3{font-size:1.45rem}
 .contact{padding-bottom:clamp(3rem,8vw,6rem)!important}
 .foot{border-top:1px solid #CCD4D2;padding:1.4rem clamp(1rem,4vw,2rem) 2rem;max-width:1180px;margin:0 auto;font-size:.9rem;color:var(--muted)}
 .foot p{margin:.2rem 0}
+.hero-2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.hero-2 h1{font-size:clamp(2.9rem,7.4vw,5.6rem)}
+@media (max-width:860px){.hero-2{grid-template-columns:1fr}.film{max-width:320px}}
+.film{margin:0}.film video{display:block;width:100%;height:auto;border-radius:20px;background:var(--vilt);border:3px solid var(--vilt)}
+.film figcaption,.small{font-size:.92rem;color:var(--muted);margin:.7rem 0 0}
+.board-list{margin:0;padding:.4rem clamp(1rem,3vw,2rem);background:var(--vilt);color:var(--letter);border:14px solid var(--eiken);border-radius:6px}
+.board-list div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.2rem 2rem;padding:1.1rem 0;border-top:1px solid #5a5f63}
+.board-list div:first-child{border-top:0}
+.board-list dt{font:700 1.5rem/1.1 var(--board);text-transform:uppercase;letter-spacing:.03em}
+.board-list dd{margin:0;max-width:38em}
+@media (max-width:640px){.board-list div{grid-template-columns:1fr}}
+.plain{margin:0;padding-left:1.2rem;display:grid;gap:.6rem;max-width:42em}
+.req{display:grid;gap:1rem;max-width:26rem;margin:1.4rem 0}
+.req label{display:block;font-weight:600;margin-bottom:.3rem}
+.req input{width:100%;min-height:48px;padding:.6rem .8rem;border:1.5px solid #7d8885;border-radius:8px;background:#fff;color:var(--inkt);font:400 1rem var(--body)}
+.req .btn{border:0;font:600 1.05rem var(--body);cursor:pointer;justify-self:start}
+.req p{margin:0;min-height:1.5em}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Teksten maken · WhatsApp op orde</title><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="page.css"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>main{max-width:680px;margin:0 auto;padding:1.5rem 1rem 4rem}h1{font-size:2.6rem}h2{font-size:1.5rem;margin:0}.f{display:grid;gap:1rem}.f label{font-weight:600;display:block;margin-bottom:.25rem}.f input,.f textarea{width:100%;min-height:48px;padding:.6rem .8rem;border:1.5px solid #7d8885;border-radius:8px;background:#fff;color:var(--inkt);font:400 1rem/1.5 var(--body)}.k{background:#fff;border:1px solid #D2D9D7;border-radius:12px;padding:1rem;margin-top:1rem}.k p{margin:.2rem 0 .6rem;color:var(--muted);font-size:.95rem}.k pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0 0 .8rem}.btn{border:0;font:600 1rem var(--body);cursor:pointer}.act{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}</style></head><body>
+<main><h1>Teksten maken</h1><p>Vul in, controleer samen, kopieer per blok. Alles blijft op dit toestel: deze pagina bewaart en verstuurt niks. Sluit je hem, dan is het weg.</p>
+<form class="f" id="f">
+<div><label for="n">Naam van de zaak</label><input id="n" autocomplete="off"></div>
+<div><label for="p">Prijzen, één per regel</label><textarea id="p" rows="4" placeholder="Knippen € ..."></textarea></div>
+<div><label for="t">Openingstijden, één per regel</label><textarea id="t" rows="3" placeholder="Di t/m za ... tot ..."></textarea></div>
+<div><label for="l">Boekingslink (leeg als die er niet is)</label><input id="l" type="url" inputmode="url" autocomplete="off"></div>
+<div><label for="a">Adres</label><input id="a" autocomplete="off"></div>
+<div><label for="w">Zonder afspraak langskomen? Zoals de eigenaar het zegt</label><input id="w" autocomplete="off" placeholder="Bijvoorbeeld: Alleen op afspraak."></div>
+<div><label for="b">Hoe betalen klanten? (mag leeg)</label><input id="b" autocomplete="off"></div>
+</form><div class="act"><button class="btn" id="mail" type="button">Zet alles in een mail</button></div><p id="msg" role="status"></p><div id="out" aria-live="off"></div></main>
+<script>
+const v=i=>document.getElementById(i).value.trim(),j=(...x)=>x.filter(Boolean).join("\n\n");
+function blocks(){const n=v("n"),p=v("p"),t=v("t"),l=v("l"),a=v("a"),w=v("w"),b=v("b"),bk=l&&"Boek online:\n"+l;if(!n)return[];
+return[["Begroeting","Tools > Begroeting. Zet hem aan, ontvangers: Iedereen.",j(`Hoi! Leuk dat je ${n} appt. We staan vaak te knippen, dus persoonlijk antwoord kan even duren.`,p,t,w,bk)],
+["Afwezigheidsbericht","Eerst openingstijden in het bedrijfsprofiel. Dan Tools > Afwezigheidsbericht, Plannen: Buiten openingstijden.",j("Hoi! We zijn nu dicht.",t,bk,"We lezen je bericht als we weer open zijn.")],
+p&&["/prijzen","Tools > Snelle antwoorden. Sneltoets: /prijzen",j(p,bk)],t&&["/tijden","Sneltoets: /tijden",j(t,w)],a&&["/adres","Sneltoets: /adres",a],b&&["/betalen","Sneltoets: /betalen",b]].filter(Boolean)}
+function draw(){const o=document.getElementById("out");o.textContent="";for(const[h,q,x]of blocks()){const d=document.createElement("section");d.className="k";const H=document.createElement("h2"),P=document.createElement("p"),R=document.createElement("pre"),B=document.createElement("button");H.textContent=h;P.textContent=q;R.textContent=x;B.textContent="Kopieer";B.className="btn";B.type="button";B.setAttribute("aria-label","Kopieer "+h);B.onclick=async()=>{try{await navigator.clipboard.writeText(x);B.textContent="Gekopieerd"}catch{getSelection().selectAllChildren(R);B.textContent="Geselecteerd, kopieer zelf"}setTimeout(()=>B.textContent="Kopieer",2000)};d.append(H,P,R,B);o.append(d)}}
+document.getElementById("f").addEventListener("input",draw);document.getElementById("f").addEventListener("submit",e=>e.preventDefault());
+document.getElementById("mail").onclick=()=>{const b=blocks(),m=document.getElementById("msg");if(!b.length){m.textContent="Vul eerst de naam van de zaak in.";document.getElementById("n").focus();return}m.textContent="Je mailapp opent. Vul zelf het adres in dat de eigenaar je gaf.";location.href="mailto:?subject="+encodeURIComponent("Je WhatsApp-teksten, "+v("n"))+"&body="+encodeURIComponent(b.map(([h,q,x])=>`== ${h} ==\n(${q})\n\n${x}`).join("\n\n\n"))};
+</script></body></html>
