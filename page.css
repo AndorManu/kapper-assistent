@@ -62,3 +62,5 @@ h3{font-size:1.45rem}
 .req input{width:100%;min-height:48px;padding:.6rem .8rem;border:1.5px solid #7d8885;border-radius:8px;background:#fff;color:var(--inkt);font:400 1rem var(--body)}
 .req .btn{border:0;font:600 1.05rem var(--body);cursor:pointer;justify-self:start}
 .req p{margin:0;min-height:1.5em}
+.top nav a,.brand{white-space:nowrap}
+@media (max-width:480px){.top{gap:.4rem}.top nav a{padding:0 .45rem;font-size:.98rem}.brand{font-size:1.2rem}}
