@@ -1,0 +1,81 @@
+/* WhatsApp-assistent demo. Palette from the barbershop itself:
+   tegel = wall tile, vilt = letter-board felt, letter = the white plastic letters,
+   eiken = the board's oak frame, barbicide = the blue-green jar on every counter, inkt = ink. */
+@font-face{font-family:"Sofia Sans Condensed";src:url(fonts/sofia-sans-condensed-latin-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Sofia Sans Condensed";src:url(fonts/sofia-sans-condensed-latin-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Hanken fallback";src:local("Arial");size-adjust:98%}
+
+:root{
+  --tegel:#E8ECEB; --tegel2:#D9DFDD; --vilt:#34373A; --letter:#F5F6F3; --eiken:#A8743F;
+  --barbicide:#0E6964; --barbicide-l:#D3E9E5; --inkt:#16191B; --muted:#4A5154;
+  --board:"Sofia Sans Condensed","Arial Narrow",sans-serif;
+  --body:"Hanken Grotesk","Hanken fallback",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tegel);color:var(--inkt);font:400 1.0625rem/1.55 var(--body)}
+a{color:var(--barbicide);text-underline-offset:.15em}
+a:hover{color:var(--inkt)}
+:focus-visible{outline:3px solid var(--barbicide);outline-offset:3px;border-radius:2px}
+img{max-width:100%;height:auto}
+
+/* ---------- demo block ---------- */
+.demo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1rem,3vw,2.25rem);align-items:start}
+@media (max-width:860px){.demo{grid-template-columns:1fr}}
+
+/* the phone chat */
+.chat{background:#fff;border:1px solid #C9D1CF;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;height:min(640px,82vh);min-height:480px;box-shadow:0 1px 0 #fff inset,0 18px 40px -24px rgba(22,25,27,.45)}
+.chat-head{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;background:var(--vilt);color:var(--letter)}
+.chat-head .av{width:38px;height:38px;border-radius:50%;background:var(--letter);color:var(--vilt);display:grid;place-items:center;font:700 1.05rem/1 var(--board);flex:none}
+.chat-head b{display:block;font-weight:600;line-height:1.2}
+.chat-head small{color:#C8CDCB;font-size:.82rem}
+.chat-note{margin:0;padding:.45rem 1rem;font-size:.8rem;color:var(--muted);background:var(--tegel);border-bottom:1px solid #D6DCDA}
+.log{list-style:none;margin:0;padding:1rem;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;background:
+  repeating-linear-gradient(0deg,transparent 0 47px,rgba(52,55,58,.045) 47px 48px),
+  repeating-linear-gradient(90deg,transparent 0 47px,rgba(52,55,58,.045) 47px 48px),#F3F5F4;overscroll-behavior:contain}
+.msg{max-width:86%;padding:.55rem .75rem .35rem;border-radius:14px;font-size:.97rem;line-height:1.45;animation:in .22s ease-out both}
+.msg p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.msg time{display:block;text-align:right;font-size:.7rem;color:var(--muted);margin-top:.15rem}
+.msg.them{align-self:flex-end;background:var(--barbicide-l);border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid #DCE2E0;border-bottom-left-radius:4px}
+.msg a{font-weight:600}
+.typing{display:flex;gap:4px;padding:.8rem .9rem}
+.typing span{width:7px;height:7px;border-radius:50%;background:#9AA4A2;animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dot{0%,60%,100%{opacity:.35}30%{opacity:1}}
+.chips{display:flex;gap:.45rem;overflow-x:auto;padding:.6rem .75rem;border-top:1px solid #E1E6E4;scrollbar-width:thin}
+.chips button{flex:none;min-height:44px;padding:.5rem .85rem;border-radius:999px;border:1.5px solid var(--barbicide);background:#fff;color:var(--barbicide);font:600 .9rem/1 var(--body);cursor:pointer}
+.chips button:hover{background:var(--barbicide-l)}
+.chips button:active{transform:translateY(1px)}
+.send{display:flex;gap:.5rem;padding:.6rem .75rem .75rem;background:#fff}
+.send label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.send input{flex:1;min-width:0;min-height:46px;padding:.6rem .9rem;border:1.5px solid #C3CCC9;border-radius:999px;font:400 1rem var(--body);color:var(--inkt);background:#fff}
+.send input:focus{border-color:var(--barbicide);outline:none;box-shadow:0 0 0 3px rgba(14,105,100,.25)}
+.send button{min-width:46px;min-height:46px;padding:0 1rem;border:0;border-radius:999px;background:var(--barbicide);color:#fff;font:600 .95rem var(--body);cursor:pointer}
+.send button:hover{background:#0A524E}
+.send button:disabled{opacity:.55;cursor:progress}
+
+/* the letter board */
+.side{display:grid;gap:1rem}
+.frame{background:linear-gradient(135deg,#B8834D,#96652F 60%,#A8743F);padding:14px;border-radius:6px;box-shadow:0 18px 36px -26px rgba(22,25,27,.6)}
+.board{list-style:none;margin:0;padding:1rem 1.1rem;background:
+  repeating-linear-gradient(0deg,#34373A 0 5px,#2E3134 5px 7px);color:var(--letter);font:500 clamp(1rem,2.1vw,1.2rem)/1 var(--board);letter-spacing:.06em;border-radius:2px}
+.board li{display:flex;justify-content:space-between;gap:1rem;padding:.36rem .45rem;border-radius:2px;transition:background-color .25s,color .25s}
+.board li span:last-child{font-weight:700;white-space:nowrap}
+.board .b-title{justify-content:center;font-weight:700;font-size:1.2em;letter-spacing:.12em;padding-bottom:.6rem}
+.board .b-gap{height:.55rem;padding:0}
+.board li.on{background:var(--letter);color:var(--vilt)}
+.board-cap{margin:.55rem 0 0;font-size:.85rem;color:var(--muted)}
+
+.inbox{background:#fff;border:1px dashed #9FAAA7;border-radius:14px;padding:.8rem 1rem}
+.inbox h3{margin:0 0 .35rem;font:700 1.15rem/1.1 var(--board);letter-spacing:.03em;text-transform:uppercase}
+.inbox p{margin:0 0 .5rem;font-size:.9rem;color:var(--muted)}
+.inbox ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.inbox li{font-size:.92rem;padding:.45rem .6rem;background:var(--tegel);border-radius:8px;animation:in .22s ease-out both}
+.inbox li time{float:right;font-size:.75rem;color:var(--muted)}
+.inbox li span{display:block}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,120 @@
+{
+  "id": "voorbeeld",
+  "name": "Barbershop Voorbeeld",
+  "short": "Voorbeeld",
+  "kind": "barbershop",
+  "staffNames": [
+    "Sam"
+  ],
+  "handoffTo": "de barber",
+  "address": "Voorbeeldstraat 1, Amsterdam",
+  "mapsUrl": "https://www.openstreetmap.org/search?query=Amsterdam",
+  "bookingUrl": "https://andormanu.github.io/kapper-assistent/agenda-voorbeeld.html",
+  "bookingSystem": "Jouw agenda",
+  "email": null,
+  "instagram": null,
+  "hours": {
+    "mon": null,
+    "tue": [
+      "09:30",
+      "18:00"
+    ],
+    "wed": [
+      "09:30",
+      "18:00"
+    ],
+    "thu": [
+      "09:30",
+      "21:00"
+    ],
+    "fri": [
+      "09:30",
+      "18:00"
+    ],
+    "sat": [
+      "09:00",
+      "17:00"
+    ],
+    "sun": null
+  },
+  "services": [
+    {
+      "key": "knippen",
+      "name": "Knippen",
+      "min": 30,
+      "price": 25,
+      "words": [
+        "knip",
+        "knippen",
+        "knipbeurt",
+        "haircut",
+        "cut",
+        "fade",
+        "kapsel",
+        "haar"
+      ]
+    },
+    {
+      "key": "baard",
+      "name": "Baard trimmen",
+      "min": 20,
+      "price": 17.5,
+      "words": [
+        "baard",
+        "snor",
+        "beard",
+        "moustache",
+        "trimmen"
+      ]
+    },
+    {
+      "key": "kids",
+      "name": "Kinderen tot 12",
+      "min": 25,
+      "price": 19,
+      "words": [
+        "kind",
+        "kinderen",
+        "kids",
+        "zoon",
+        "jongen",
+        "kid"
+      ]
+    },
+    {
+      "key": "kaal",
+      "name": "Kaal scheren",
+      "min": 20,
+      "price": 15,
+      "words": [
+        "kaal",
+        "scheren",
+        "nul",
+        "shave",
+        "bald"
+      ]
+    }
+  ],
+  "combos": [
+    {
+      "keys": [
+        "knippen",
+        "baard"
+      ],
+      "name": "Knippen + baard",
+      "min": 50,
+      "price": 39
+    }
+  ],
+  "rules": {
+    "walkIn": "Binnenlopen mag, maar met een afspraak zit je meteen in de stoel. Boek gerust even online.",
+    "noShow": "Kun je niet komen? Zeg je afspraak minstens 4 uur van tevoren af via de link in je bevestiging.",
+    "late": null,
+    "payment": "Je kunt pinnen of contant betalen.",
+    "parking": null,
+    "walkInLabel": "BINNENLOPEN MAG"
+  },
+  "transit": null,
+  "extras": {},
+  "_sources": "Made-up example shop for the public demo. Every fact is invented and the page says so."
+}
